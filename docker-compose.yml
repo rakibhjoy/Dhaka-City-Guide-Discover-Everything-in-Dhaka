@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dhaka_city_guide_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dhaka_city_guide
+      POSTGRES_USER: dhaka_user
+      POSTGRES_PASSWORD: dhaka_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
